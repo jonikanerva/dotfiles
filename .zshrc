@@ -66,6 +66,7 @@ if [[ $(uname) == 'Darwin' ]]; then
 
   # for docker
   alias docker-remove-all='docker stop $(docker ps -q); docker rm $(docker ps -a -q); docker rmi -f $(docker images -q)'
+  alias container-remove-all='container system df && container prune && container image prune --all && container volume prune && container system df'
 
   # for misc
   alias s='cd ~/Sites'
