@@ -217,7 +217,7 @@ gwt() {
 git-clean-repo() (
   emulate -L zsh
 
-  local current root gd common refs oid ref branch entry wt
+  local current root gd common refs oid ref branch entry wt admin target
   local -a remote_delete
 
   current=$(git symbolic-ref --quiet --short HEAD) || {
@@ -257,6 +257,20 @@ git-clean-repo() (
     [[ "$entry" == 'worktree '* ]] || continue
     wt=${entry#worktree }
     [[ ${wt:A} == ${root:A} ]] && continue
+
+    # Jos polussa on itsenäinen repo (.git on hakemisto), git ei suostu
+    # poistamaan worktreetä. Poista silloin vain rekisteröinti ja jätä polku rauhaan.
+    if [[ -d "$wt/.git" ]]; then
+      for admin in "$common"/worktrees/*(N/); do
+        [[ -f "$admin/gitdir" ]] || continue
+        target=$(<"$admin/gitdir")
+        [[ ${target:A} == ${wt:A}/.git ]] || continue
+        print -u2 -- "Poistetaan rikkinäinen worktree-rekisteröinti: $wt"
+        rm -rf -- "$admin" || return
+      done
+      continue
+    fi
+
     git worktree remove --force --force -- "$wt" || return
   done < <(git worktree list --porcelain -z)
 
