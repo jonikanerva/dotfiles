@@ -97,5 +97,5 @@ alias pgrep='pgrep -lf'
 # git
 alias g='git'
 
-# heroku autocomplete setup
-HEROKU_AC_ZSH_SETUP_PATH=~/Library/Caches/heroku/autocomplete/zsh_setup && test -f $HEROKU_AC_ZSH_SETUP_PATH && source $HEROKU_AC_ZSH_SETUP_PATH;
+# for boxctl
+export PATH="$HOME/Sites/instabox-setup/bin:$PATH"
