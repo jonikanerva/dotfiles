@@ -33,7 +33,7 @@ fi
 if [ ! -d ~/.oh-my-zsh ]; then
   echo "Getting oh-my-zsh.."
   git clone https://github.com/ohmyzsh/ohmyzsh.git ~/.oh-my-zsh --quiet
-  
+
   mkdir -p ~/.oh-my-zsh/custom/plugins
   cd ~/.oh-my-zsh/custom/plugins
   git clone https://github.com/zsh-users/zsh-syntax-highlighting.git --quiet
@@ -64,6 +64,13 @@ curl --silent -O https://raw.githubusercontent.com/jonikanerva/dotfiles/main/gpg
 
 cd ~/.config/mise
 curl --silent -o config.toml https://raw.githubusercontent.com/jonikanerva/dotfiles/main/mise-config.toml
+
+if [ ! -d ~/Library/Application\ Support/com.mitchellh.ghostty ]; then
+  mkdir -p ~/Library/Application\ Support/com.mitchellh.ghostty
+fi
+
+cd ~/Library/Application\ Support/com.mitchellh.ghostty
+curl --silent -o config.ghostty https://raw.githubusercontent.com/jonikanerva/dotfiles/main/ghostty-config
 
 echo "Done."
 echo
