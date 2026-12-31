@@ -1,6 +1,4 @@
 # for zsh
-export HISTFILESIZE=10000
-export HISTCONTROL=ignoredups
 export LANG=en_US.UTF-8
 
 # for oh-my-zsh
@@ -9,7 +7,7 @@ ZSH_THEME="" # Teema määritellään custom/joni.zsh-tiedostossa.
 DISABLE_AUTO_TITLE=true
 COMPLETION_WAITING_DOTS=true
 DISABLE_UPDATE_PROMPT=true
-plugins=(heroku zsh-syntax-highlighting)
+plugins=(zsh-syntax-highlighting)
 source $ZSH/oh-my-zsh.sh
 
 # Mac
@@ -19,7 +17,10 @@ if [[ $(uname) == 'Darwin' ]]; then
 
   # for homebrew
   export HOMEBREW_ROOT=/opt/homebrew
-  export PATH=$HOMEBREW_ROOT/bin:$HOMEBREW_ROOT/sbin:$PATH
+  # Login shells already load Homebrew in .zprofile.
+  if (( ! $+commands[brew] )); then
+    eval "$("$HOMEBREW_ROOT/bin/brew" shellenv)"
+  fi
   export HOMEBREW_INSTALL_CLEANUP=true
   export HOMEBREW_NO_ENV_HINTS=1
   alias bu='brew update && brew upgrade --greedy --yes && brew cleanup; brew doctor'
@@ -27,18 +28,13 @@ if [[ $(uname) == 'Darwin' ]]; then
   # for gpg
   export GPG_TTY=$(tty)
 
-  # for node modules
-  export PATH=$PATH:./node_modules/.bin
-
   # for mise (manages node, pnpm, ruby, go, rust)
   eval "$(mise activate zsh)"
 
-  # for go (mise handles GOROOT)
-  export GOPATH=$HOME/go
-  export PATH=$PATH:$GOPATH/bin
-
-  # for rust (cargo install binaries)
-  [ -s "$HOME/.cargo/env" ] && \. "$HOME/.cargo/env"
+  # Include go install binaries only when the directory exists.
+  if [[ -d "${GOPATH:-$HOME/go}/bin" ]]; then
+    path+=("${GOPATH:-$HOME/go}/bin")
+  fi
 
   # for yarn/npm/pnpm
   alias y='yarn'
@@ -79,10 +75,6 @@ if [[ $(uname) == 'Darwin' ]]; then
   sleep-log() {
     DAYS=${1:-"0"}
     pmset -g log | egrep 'UserIsActive|FullWake|Display is turned on|powerd process|\(coreaudiod\) Released PreventUserIdleSystemSleep' | egrep -B 1 'UserIsActive|FullWake|Display is turned on|powerd process' | grep $(date -v -${DAYS}d +"%Y-%m-%d"); date +%Y-%m-%d\ %H:%M.%S\ nyt;
-  }
-
-  function iterm2_print_user_vars() {
-    iterm2_set_user_var kubecontext $(kubectl config current-context)
   }
 
   test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"

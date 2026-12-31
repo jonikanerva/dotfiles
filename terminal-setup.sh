@@ -4,6 +4,8 @@ echo
 echo "Updating terminal settings"
 echo
 
+base_url="https://raw.githubusercontent.com/jonikanerva/dotfiles/main"
+
 # Check we have Git
 command -v git > /dev/null
 
@@ -35,50 +37,32 @@ if [ ! -d ~/.oh-my-zsh ]; then
   git clone https://github.com/ohmyzsh/ohmyzsh.git ~/.oh-my-zsh --quiet
 
   mkdir -p ~/.oh-my-zsh/custom/plugins
-  cd ~/.oh-my-zsh/custom/plugins
-  git clone https://github.com/zsh-users/zsh-syntax-highlighting.git --quiet
+  git clone --quiet https://github.com/zsh-users/zsh-syntax-highlighting.git "$HOME/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting"
 fi
 
 if [ -d ~/.oh-my-zsh ]; then
   echo "Update oh-my-zsh custom.."
-  cd ~/.oh-my-zsh/custom
-  curl --silent -O https://raw.githubusercontent.com/jonikanerva/dotfiles/main/joni.zsh
+  curl -fsSLo "$HOME/.oh-my-zsh/custom/joni.zsh" "$base_url/joni.zsh"
 fi
 
 if [ -d ~/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting ]; then
   echo "Update zsh syntax highlighting.."
-  cd ~/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting
-  git pull
+  git -C "$HOME/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting" pull
 fi
 
 echo "Getting .rc files.."
 
-cd ~
-curl --silent -O https://raw.githubusercontent.com/jonikanerva/dotfiles/main/.zshrc
-if [[ ! -e "$HOME/.zprofile" && ! -L "$HOME/.zprofile" ]]; then
-  curl -fsSLo "$HOME/.zprofile" https://raw.githubusercontent.com/jonikanerva/dotfiles/main/.zprofile || exit 1
-fi
-curl --silent -O https://raw.githubusercontent.com/jonikanerva/dotfiles/main/.gitignore
-curl --silent -O https://raw.githubusercontent.com/jonikanerva/dotfiles/main/.gitconfig
-curl --silent -O https://raw.githubusercontent.com/jonikanerva/dotfiles/main/ruby/.gemrc
+mkdir -p "$HOME/.config/uv" "$HOME/Library/Application Support/com.mitchellh.ghostty" || exit 1
 
-cd ~/.gnupg
-curl --silent -O https://raw.githubusercontent.com/jonikanerva/dotfiles/main/gpg-agent.conf
-
-cd ~/.config/mise
-curl --silent -o config.toml https://raw.githubusercontent.com/jonikanerva/dotfiles/main/mise-config.toml
-
-mkdir -p "$HOME/.config/uv" || exit 1
-if [[ ! -e "$HOME/.config/uv/uv.toml" && ! -L "$HOME/.config/uv/uv.toml" ]]; then
-  curl -fsSLo "$HOME/.config/uv/uv.toml" https://raw.githubusercontent.com/jonikanerva/dotfiles/main/uv.toml || exit 1
-fi
-
-if [ ! -d ~/Library/Application\ Support/com.mitchellh.ghostty ]; then
-  mkdir -p ~/Library/Application\ Support/com.mitchellh.ghostty
-fi
-
-cd ~/Library/Application\ Support/com.mitchellh.ghostty
-curl --silent -o config.ghostty https://raw.githubusercontent.com/jonikanerva/dotfiles/main/ghostty-config
+curl -fsSLo "$HOME/.zshrc" "$base_url/.zshrc"
+curl -fsSLo "$HOME/.zprofile" "$base_url/.zprofile"
+curl -fsSLo "$HOME/.gitignore" "$base_url/.gitignore"
+curl -fsSLo "$HOME/.gitconfig" "$base_url/.gitconfig"
+curl -fsSLo "$HOME/.gemrc" "$base_url/ruby/.gemrc"
+curl -fsSLo "$HOME/.gnupg/gpg-agent.conf" "$base_url/gpg-agent.conf"
+curl -fsSLo "$HOME/.config/mise/config.toml" "$base_url/mise-config.toml"
+curl -fsSLo "$HOME/.config/uv/uv.toml" "$base_url/uv.toml"
+curl -fsSLo "$HOME/Library/Application Support/com.mitchellh.ghostty/config.ghostty" "$base_url/ghostty-config"
 
 echo "Done."
 echo
