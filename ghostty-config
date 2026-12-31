@@ -7,6 +7,9 @@ macos-titlebar-proxy-icon = hidden
 # Font
 font-family = Monaco
 font-size = 16
+font-style-bold = false
+font-style-italic = false
+font-style-bold-italic = false
 
 # Window
 window-width = 100
