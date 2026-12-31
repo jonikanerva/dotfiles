@@ -11,8 +11,8 @@ uv = "latest"
 "npm:@google/gemini-cli" = "latest"
 "npm:neon" = "latest"
 "npm:opencode-ai" = "latest"
-"pipx:it2" = "latest"
-"pipx:yt-dlp" = "latest"
+"pypi:it2" = "latest"
+"pypi:yt-dlp" = "latest"
 
 [settings]
 ruby.compile = false

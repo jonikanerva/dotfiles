@@ -72,7 +72,7 @@ if [[ $(uname) == 'Darwin' ]]; then
   alias s='cd ~/Sites'
   alias dropbox_conflicts='find ~/Dropbox -name \*conflicted\ copy\*'
   alias netlisteners='lsof -i -P | grep LISTEN'
-  alias static-serve='python -m SimpleHTTPServer 8000'
+  alias static-serve='python3 -m http.server 8000'
   alias update="echo '==> Updating Homebrew packages' && brew update && brew upgrade --greedy --yes && brew cleanup; brew doctor; echo '\n==> Updating Mise tools' && mise upgrade && mise prune --yes && echo '==> Updating Chrome' && '/Library/Application Support/Google/GoogleUpdater/Current/GoogleUpdater.app/Contents/MacOS/GoogleUpdater' --update-apps --system 2>/dev/null && echo '\n==> Updating coding agents' && agy update; grok update; codex update; claude update; echo '\n==> Updating Apple software' && softwareupdate --install --all && echo '\n==> Updating Mac Appstore software' && mas upgrade"
   alias startup-items='echo "\n/Library/LaunchDaemons (root)\n======================"; find /Library/LaunchDaemons/*; echo "\n/Library/LaunchAgents (all users)\n====================="; find /Library/LaunchAgents/*; echo "\n~/Library/LaunchAgents ($(whoami))\n======================"; find ~/Library/LaunchAgents/*; echo'
 
@@ -99,3 +99,6 @@ alias g='git'
 
 # for boxctl
 export PATH="$HOME/Sites/instabox-setup/bin:$PATH"
+
+# Keep the first occurrence of each PATH entry.
+typeset -U path PATH

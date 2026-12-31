@@ -55,6 +55,9 @@ echo "Getting .rc files.."
 
 cd ~
 curl --silent -O https://raw.githubusercontent.com/jonikanerva/dotfiles/main/.zshrc
+if [[ ! -e "$HOME/.zprofile" && ! -L "$HOME/.zprofile" ]]; then
+  curl -fsSLo "$HOME/.zprofile" https://raw.githubusercontent.com/jonikanerva/dotfiles/main/.zprofile || exit 1
+fi
 curl --silent -O https://raw.githubusercontent.com/jonikanerva/dotfiles/main/.gitignore
 curl --silent -O https://raw.githubusercontent.com/jonikanerva/dotfiles/main/.gitconfig
 curl --silent -O https://raw.githubusercontent.com/jonikanerva/dotfiles/main/ruby/.gemrc
@@ -64,6 +67,11 @@ curl --silent -O https://raw.githubusercontent.com/jonikanerva/dotfiles/main/gpg
 
 cd ~/.config/mise
 curl --silent -o config.toml https://raw.githubusercontent.com/jonikanerva/dotfiles/main/mise-config.toml
+
+mkdir -p "$HOME/.config/uv" || exit 1
+if [[ ! -e "$HOME/.config/uv/uv.toml" && ! -L "$HOME/.config/uv/uv.toml" ]]; then
+  curl -fsSLo "$HOME/.config/uv/uv.toml" https://raw.githubusercontent.com/jonikanerva/dotfiles/main/uv.toml || exit 1
+fi
 
 if [ ! -d ~/Library/Application\ Support/com.mitchellh.ghostty ]; then
   mkdir -p ~/Library/Application\ Support/com.mitchellh.ghostty
