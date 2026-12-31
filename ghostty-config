@@ -3,6 +3,10 @@ copy-on-select = clipboard
 macos-icon = retro
 macos-titlebar-style = native
 macos-titlebar-proxy-icon = hidden
+adjust-underline-position = 4
+adjust-underline-thickness = -1
+adjust-cell-width = 1
+shell-integration-features = no-cursor
 
 # Font
 font-family = Monaco
@@ -22,8 +26,8 @@ background-opacity = 0.92
 background-blur = true
 
 # Colors
-background = #001e27
-foreground = #94acae
+background = #042934
+foreground = #a4bbbd
 bold-color = #c4dada
 cursor-color = #bbbbbb
 cursor-text = #ffffff
@@ -34,9 +38,9 @@ selection-foreground = #000000
 palette = 0=#000000
 palette = 1=#bb0000
 palette = 2=#00bb00
-palette = 3=#bbbb00
+palette = 3=#c7c426
 palette = 4=#0000bb
-palette = 5=#bb00bb
+palette = 5=#c835c7
 palette = 6=#00bbbb
 palette = 7=#bbbbbb
 palette = 8=#555555
