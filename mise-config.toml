@@ -10,7 +10,6 @@ uv = "latest"
 "github:lynaghk/vibe" = "latest"
 "npm:@google/gemini-cli" = "latest"
 "npm:neon" = "latest"
-"npm:opencode-ai" = "latest"
 "pypi:it2" = "latest"
 "pypi:yt-dlp" = "latest"
 
